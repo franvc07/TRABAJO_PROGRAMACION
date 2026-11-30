@@ -1,16 +1,16 @@
 
-public class preuba {
+public class Juego {
     public static void main(String[] args) {
 
         //Definr variables y tal (codigo que no se repetira)
 
         String[][] mapa = {
-                {"0", "pared", "pared", "0", "0", "0",},
-                {"0", "0", "0", "0", "0", "0",},
-                {"0", "arbol", "pared", "0", "0", "0",},
-                {"0", "0", "0", "pared", "0", "0",},
-                {"0", "0", "0", "pared", "0", "0",},
-                {"0", "0", "0", "0", "0", "0",}
+                {"0", "pared", "pared", "0",     "0", "0",},
+                {"0", "0",      "0",    "0",     "0", "0",},
+                {"0", "arbol", "pared", "0",     "0", "0",},
+                {"0", "0",      "0",    "pared", "0", "0",},
+                {"0", "0",      "0",    "pared", "0", "0",},
+                {"0", "0",      "0",     "0",    "0", "0",}
 
         };
         char accionPrincipalTurno = 0;
@@ -45,7 +45,7 @@ public class preuba {
 
             //================================================================
             //Textos al iniciar el turno
-            accionPrincipalTurno = Texto(mapa, accionesPosibles, posision, accionPrincipalTurno);
+            accionPrincipalTurno = Textos.TextoInicial(mapa, accionesPosibles, posision, accionPrincipalTurno);
 
             //Acciones turno
             switch (accionPrincipalTurno) {
@@ -144,30 +144,6 @@ public class preuba {
             System.out.println("has ganao");
         }
 
-    }
-
-    //===========================================
-    //===========================================
-    //Texto Al Iniciar Turno
-
-    public static char Texto(String[][] mapa, char[] accionesPosibles, int[] posision, char accionPrincipalTurno) {
-        //limpiar
-        for (int i = 0; i < 40; i++) {
-            System.out.println();
-        }
-        //Unicacion
-        System.out.println("=========ENTORNO=========");
-        System.out.println("Estas en " + mapa[posision[1]][posision[0]]);
-        System.out.println();
-
-        //Textos de acciones
-        System.out.println("=========ACCIONES=========");
-        System.out.println("-Mapa: m");
-        System.out.println("-abandonar partida: ñ");
-        System.out.println("-moverte: WASD");
-        System.out.println();
-        accionPrincipalTurno = MiEntradaSalida.leerCaracterAdmitido("elije acción", accionesPosibles);
-        return accionPrincipalTurno;
     }
 
     //===========================================
