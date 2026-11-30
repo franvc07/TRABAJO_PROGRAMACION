@@ -58,7 +58,7 @@ public class preuba {
                     if (posision[1] > 0) {
                         if (mapa[posision[1] - 1][posision[0]] != "pared") {
                             posision[1] = posision[1] - 1;
-                            System.out.println("Te mueves arriba, posision j es " + posision[1]);
+                            System.out.println("Te mueves arriba, posicion j es " + posision[1]);
                         } else {
                             System.out.println("Movimiento bloqueado por pared");
                             MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
@@ -69,29 +69,45 @@ public class preuba {
 
                     break;
                 case 'a':
-                    // Mover arriba
+                    // Mover izquierda
                     if (posision[0] > 0) {
-                        posision[0] = posision[0] - 1;
-                        System.out.println("Te mueves izq");
+                        if (mapa[posision[1] ][posision[0] - 1] != "pared") {
+                            posision[0] = posision[0] - 1;
+                            System.out.println("Te mueves a la izquierda, posicion j es " + posision[0]);
+                        } else {
+                            System.out.println("Movimiento bloqueado por pared");
+                            MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
+                        }
                     } else {
                         System.out.println("No puedes ir ahi");
                     }
+
                     break;
                 case 's':
                     // Mover abajo
                     if (posision[1] + 1 < mapa.length) {
-                        posision[1] = posision[1] + 1;
-                        System.out.println("Te mueves abajo, posision j es " + posision[1]);
+                        if (mapa[posision[1] + 1][posision[0]] != "pared") {
+                            posision[1] = posision[1] + 1;
+                            System.out.println("Te mueves hacia abajo, posicion j es " + posision[1]);
+                        } else {
+                            System.out.println("Movimiento bloqueado por pared");
+                            MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
+                        }
                     } else {
                         System.out.println("No puedes ir ahi");
                     }
 
                     break;
                 case 'd':
-                    // Mover abajo
+                    // Mover derecha
                     if (posision[0] + 1 < mapa.length) {
-                        posision[0] = posision[0] + 1;
-                        System.out.println("Te mueves derecha");
+                        if (mapa[posision[1] ][posision[0] + 1] != "pared") {
+                            posision[0] = posision[0] + 1;
+                            System.out.println("Te mueves a la derecha, posicion j es " + posision[0]);
+                        } else {
+                            System.out.println("Movimiento bloqueado por pared");
+                            MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
+                        }
                     } else {
                         System.out.println("No puedes ir ahi");
                     }
