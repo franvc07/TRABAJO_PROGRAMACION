@@ -29,6 +29,7 @@ public class Textos {
         System.out.println("-Mapa: m");
         System.out.println("-abandonar partida: ñ");
         System.out.println("-moverte: WASD");
+        System.out.println("-Interactuar con objetos: e");
         System.out.println();
         accionPrincipalTurno = MiEntradaSalida.leerCaracterAdmitido("elije acción", accionesPosibles);
         return accionPrincipalTurno;
