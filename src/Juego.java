@@ -5,12 +5,12 @@ public class Juego {
         //Definr variables y tal (codigo que no se repetira)
 
         String[][] mapa = {
-                {"0", "pared", "pared", "0",     "0", "0",},
-                {"0", "0",      "0",    "0",     "0", "0",},
-                {"0", "arbol", "pared", "0",     "0", "0",},
-                {"0", "0",      "0",    "pared", "0", "0",},
-                {"0", "0",      "0",    "pared", "0", "0",},
-                {"0", "0",      "0",     "0",    "0", "0",}
+                {"0",     "pared",     "pared",  "pared", "pared",         "0",},
+                {"0",     "0",          "0",     "0",     "bermudo",       "0",},
+                {"0",     "0",          "0",     "pared", "pared",         "caja",},
+                {"notas", "0",          "pared", "pared", "pared",         "pared",},
+                {"0",     "0",          "0",     "0",     "escaleras",     "puerta",},
+                {"0",     "estanterias","0",     "0",     "pared",         "pared",}
 
         };
         char accionPrincipalTurno = 0;
@@ -65,6 +65,7 @@ public class Juego {
                         }
                     } else {
                         System.out.println("No puedes ir ahi");
+                        MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
                     }
 
                     break;
@@ -80,6 +81,7 @@ public class Juego {
                         }
                     } else {
                         System.out.println("No puedes ir ahi");
+                        MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
                     }
 
                     break;
@@ -95,6 +97,7 @@ public class Juego {
                         }
                     } else {
                         System.out.println("No puedes ir ahi");
+                        MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
                     }
 
                     break;
@@ -110,6 +113,7 @@ public class Juego {
                         }
                     } else {
                         System.out.println("No puedes ir ahi");
+                        MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
                     }
                     break;
 
@@ -125,6 +129,7 @@ public class Juego {
                     // Abrir mapa
                     abandonarPartida = true;
                     break;
+
                 default:
                     // Opción por si acaso entra otra letra
                     System.out.println("Acción no válida");
@@ -183,7 +188,12 @@ public class Juego {
                     if (explorado[i][j] == true) {
                         if (mapa[i][j] == "0") {System.out.print("|  explorado  ");}
                         if (mapa[i][j] == "pared") {System.out.print("|    pared    ");}
-                        if (mapa[i][j] == "arbol") {System.out.print("|     arbol   ");}
+                        if (mapa[i][j] == "estanterias") {System.out.print("| estanterias ");}
+                        if (mapa[i][j] == "escaleras") {System.out.print("|  escaleras  ");}
+                        if (mapa[i][j] == "bermudo") {System.out.print("|    bermudo  ");}
+                        if (mapa[i][j] == "notas") {System.out.print("|    notas    ");}
+                        if (mapa[i][j] == "puerta") {System.out.print("|     puerta  ");}
+
                     } else {
                         System.out.print("| inexplorado ");
                     }
