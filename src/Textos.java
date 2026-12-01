@@ -7,9 +7,18 @@ public class Textos {
 
     public static char TextoInicial(String[][] mapa, char[] accionesPosibles, int[] posision, char accionPrincipalTurno) {
         //limpiar
-        for (int i = 0; i < 40; i++) {
+        for (int i = 0; i < 20; i++) {
             System.out.println();
         }
+
+        //Margen entre minimapa
+        for (int i = 0; i < 5; i++) {
+            System.out.println();
+        }
+
+        //Mandar minimapa
+        MiEntradaSalida.Minimapa(mapa, posision);
+
         //Unicacion
         System.out.println("=========ENTORNO=========");
         System.out.println("Estas en " + mapa[posision[1]][posision[0]]);
