@@ -5,16 +5,16 @@ public class Juego {
         //Definr variables y tal (codigo que no se repetira)
 
         String[][] mapa = {
-                {"0", "pared", "pared", "0",     "0", "0",},
-                {"0", "0",      "0",    "0",     "0", "0",},
-                {"0", "arbol", "pared", "0",     "0", "0",},
-                {"0", "0",      "0",    "pared", "0", "0",},
-                {"0", "0",      "0",    "pared", "0", "0",},
-                {"0", "0",      "0",     "0",    "0", "0",}
+                {"0", "pared", "pared", "pared", "pared", "0",},
+                {"0", "0", "0", "0", "bermudo", "0",},
+                {"0", "0", "0", "pared", "pared", "caja",},
+                {"notas", "0", "pared", "pared", "pared", "pared",},
+                {"0", "0", "0", "0", "escaleras", "puerta",},
+                {"0", "estanterias","0", "0", "pared", "pared",}
 
         };
         char accionPrincipalTurno = 0;
-        char[] accionesPosibles = {'w', 'a' ,'s', 'd', 'm', 'ñ'};
+        char[] accionesPosibles = {'w', 'a' ,'s', 'd', 'm', 'ñ', 'e', 'y', 'n'};
         int[] posision = {1, 2};
         boolean abandonarPartida = false;
         boolean[][] explorado;
@@ -125,6 +125,11 @@ public class Juego {
                     // Abrir mapa
                     abandonarPartida = true;
                     break;
+
+                case 'e':
+                    // Interactuar objeto
+                    InteractuarObjeto(mapa, accionesPosibles, posision);
+                    break;
                 default:
                     // Opción por si acaso entra otra letra
                     System.out.println("Acción no válida");
@@ -221,6 +226,66 @@ public class Juego {
         char salir = MiEntradaSalida.leerCaracterAdmitido("Pulsa z para volver ", accionesPosibles);
 
     }
+    //===========================================
+    //===========================================
+
+    //INTERACTUAR CON OBJETOS
+
+    public static void InteractuarObjeto(String[][] mapa, char[] accionesPosibles, int[] posision){
+        if (mapa[posision [1]] [posision [0]] == "estanterias") {
+            System.out.println("Estas viendo la estanteria");
+            System.out.println("En la estateria hay una cerveza");
+            int res1 = MiEntradaSalida.leerCaracterAdmitido("¿La coges?" + "(Y/N)", accionesPosibles);
+
+            if (res1 == 'y'){
+                System.out.println("Has cogido la cerveza");
+            }
+            if (res1 == 'n'){
+                System.out.println("Has dejado la cerveza en la estanteria");
+            }
+
+
+        }
+        if (mapa[posision [1]] [posision [0]] == "caja"){
+            System.out.println("Estas viendo una caja");
+            System.out.println("En la caja hay una llave");
+            System.out.println("¿La coges?");
+            int res1 = MiEntradaSalida.leerCaracterAdmitido("¿La coges?" + "(Y/N)", accionesPosibles);
+            if (res1 == 'y'){
+                System.out.println("Has cogido la llave");
+            }
+            if (res1 == 'n'){
+                System.out.println("Has dejado la llave en la caja");
+            }
+        }
+
+        if (mapa[posision [1]] [posision [0]] == "bermudo"){
+            System.out.println("Estas delante de Bermudito");
+            System.out.println("Bermudito te esta pidiendo una cerveza ");
+            int res1 = MiEntradaSalida.leerCaracterAdmitido("¿Se la das?" + "(Y/N)", accionesPosibles);
+            if (res1 == 'y'){
+                System.out.println("Le has dado una cerveza a Bermudito y te ha dejado pasar");
+            }
+            if (res1 == 'n'){
+                System.out.println("Bermudito te ha mirado mal porque quiere su cerveza y te ha echado de ahi");
+            }
+        }
+        if (mapa[posision [1]] [posision [0]] == "notas"){
+            System.out.println("Estas delante de los examenes suspensos de Bermudito");
+            int res1 = MiEntradaSalida.leerCaracterAdmitido("¿Los coges para verlos?" + "(Y/N)", accionesPosibles);
+            if (res1 == 'y'){
+                System.out.println("Has cogido los examenes");
+            }
+            if (res1 == 'n'){
+                System.out.println("Has dejado los examenes");
+            }
+        }
+        MiEntradaSalida.zParaContinuar("Z para continuar");
+    }
+
+
+
+
 
     //===========================================
     //===========================================
