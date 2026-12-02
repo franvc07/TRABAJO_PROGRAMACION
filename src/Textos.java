@@ -17,7 +17,7 @@ public class Textos {
         }
 
         //Mandar minimapa
-        MiEntradaSalida.Minimapa(mapa, posision);
+        Mapa.Minimapa(mapa, posision);
 
         //Unicacion
         System.out.println("=========ENTORNO=========");
@@ -26,10 +26,11 @@ public class Textos {
 
         //Textos de acciones
         System.out.println("=========ACCIONES=========");
-        System.out.println("-Mapa: m");
-        System.out.println("-abandonar partida: ñ");
         System.out.println("-moverte: WASD");
-        System.out.println("-Interactuar con objetos: e");
+        System.out.println("-Mapa: m");
+        System.out.println("-coger: f");
+        System.out.println("-Inspeccionar: e");
+        System.out.println("-abandonar partida: ñ");
         System.out.println();
         accionPrincipalTurno = MiEntradaSalida.leerCaracterAdmitido("elije acción", accionesPosibles);
         return accionPrincipalTurno;
