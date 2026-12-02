@@ -14,7 +14,7 @@ public class Juego {
 
         };
         char accionPrincipalTurno = 0;
-        char[] accionesPosibles = {'w', 'a' ,'s', 'd', 'm', 'ñ', 'e', 'y', 'n'};
+        char[] accionesPosibles = {'w', 'a' ,'s', 'd', 'm', 'ñ', 'e', 'y', 'n', 'f'};
         int[] posision = {1, 2};
         boolean abandonarPartida = false;
         boolean[][] explorado;
@@ -123,7 +123,7 @@ public class Juego {
                 case 'm':
                     // Abrir mapa
                     System.out.println("Abriendo mapa");
-                    AbrirMapa(mapa,explorado, accionesPosibles, posision);
+                    Mapa.AbrirMapa(mapa,explorado, accionesPosibles, posision);
                     break;
                 case 'ñ':
                     // Abrir mapa
@@ -157,88 +157,8 @@ public class Juego {
 
     //===========================================
     //===========================================
-    //MAPA
 
-    public static void AbrirMapa(String[][] mapa, boolean[][] explorado, char[] accionesPosibles, int[] posision) {
-
-        for (int i = 0; i < mapa.length; i++) {
-
-            //Vorde arriba (deco)
-            for (int j = 0; j < mapa.length -1; j++) {
-                System.out.print("+-------------");
-            }
-            //pico derecha(deco)
-            System.out.print("+-------------+");
-            System.out.println(" ");
-
-            //Lineas antes de las ubicaciones (deco)
-            for (int j = 0; j < 2; j++) {
-                //Lineas verticales
-                for (int k = 0; k < mapa.length; k++) {
-                    System.out.print("|             ");
-                }
-                //Fin derecha de las lineas (deco)
-                System.out.print("|");
-                System.out.println(" ");
-            }
-
-            //UBICACIONES
-            for (int j = 0; j < mapa.length; j++) {
-
-                if (posision[1] == i && posision[0] == j) {
-                    System.out.print("|      Tu     ");
-                } else {
-
-                    if (explorado[i][j] == true) {
-                        if (mapa[i][j] == "0") {System.out.print("|  explorado  ");}
-                        if (mapa[i][j] == "pared") {System.out.print("|    pared    ");}
-                        if (mapa[i][j] == "estanterias") {System.out.print("| estanterias ");}
-                        if (mapa[i][j] == "escaleras") {System.out.print("|  escaleras  ");}
-                        if (mapa[i][j] == "bermudo") {System.out.print("|    bermudo  ");}
-                        if (mapa[i][j] == "notas") {System.out.print("|    notas    ");}
-                        if (mapa[i][j] == "puerta") {System.out.print("|     puerta  ");}
-
-                    } else {
-                        System.out.print("| inexplorado ");
-                    }
-                }
-            }
-
-            //Fin derecha de las lineas (deco)
-            System.out.print("|");
-            System.out.println(" ");
-
-            //Lineas despues de las ubicaciones (deco)
-            for (int j = 0; j < 2; j++) {
-                //Lineas verticales
-                for (int K = 0; K < mapa.length; K++) {
-                    System.out.print("|             ");
-                }
-                //Fin derecha de las lineas (deco)
-                System.out.print("|");
-                System.out.println(" ");
-            }
-        }
-
-        //Vorde Abajo (deco)
-        for (int i = 0; i < mapa.length -1; i++) {
-            System.out.print("+-------------");
-        }
-        //pico derecha (deco)
-        System.out.print("+-------------+");
-        System.out.println(" ");
-
-        //SALIR
-
-        accionesPosibles = new char[1];
-        accionesPosibles[0] = 'z';
-        char salir = MiEntradaSalida.leerCaracterAdmitido("Pulsa z para volver ", accionesPosibles);
-
-    }
-    //===========================================
-    //===========================================
-
-    //INTERACTUAR CON OBJETOS
+    //Inspeccionar CON OBJETOS
 
     public static void InteractuarObjeto(String[][] mapa, char[] accionesPosibles, int[] posision){
         if (mapa[posision [1]] [posision [0]] == "estanterias") {
@@ -252,7 +172,6 @@ public class Juego {
             if (res1 == 'n'){
                 System.out.println("Has dejado la cerveza en la estanteria");
             }
-
 
         }
         if (mapa[posision [1]] [posision [0]] == "caja"){
@@ -291,10 +210,6 @@ public class Juego {
         }
         MiEntradaSalida.zParaContinuar("Z para continuar");
     }
-
-
-
-
 
     //===========================================
     //===========================================
