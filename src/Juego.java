@@ -14,10 +14,11 @@ public class Juego {
 
         };
         char accionPrincipalTurno = 0;
-        char[] accionesPosibles = {'w', 'a' ,'s', 'd', 'm', 'ñ', 'e', 'y', 'n', 'f'};
+        char[] accionesPosibles = {'w', 'a' ,'s', 'd', 'm', 'ñ', 'e', 'y', 'n', 'f', 'i'};
         int[] posision = {1, 2};
         boolean abandonarPartida = false;
         boolean[][] explorado;
+        String[] inventario = {"0", "0", "0", "0", "0"};
         explorado = new boolean[mapa.length][mapa.length];
 
         //==============================================
@@ -134,9 +135,15 @@ public class Juego {
                     // Interactuar objeto
                     InteractuarObjeto(mapa, accionesPosibles, posision);
                     break;
+
+                case 'i':
+                    // inventario
+                    AbrirInventario(inventario);
+                    break;
                 default:
                     // Opción por si acaso entra otra letra
                     System.out.println("Acción no válida");
+                    MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
                     break;
             }
 
@@ -214,5 +221,44 @@ public class Juego {
     //===========================================
     //===========================================
     //INVENTARIO
+
+    public static void AbrirInventario(String[] inventario){
+
+        //Defini variables pal inventario
+        int itemSelec = 0;
+        char opción = '0';
+        char[] controlesInventario = {'a', 'd', 'z'};
+        boolean salir = false;
+
+        //Bucle hasta que salgas del inventario
+        do {
+
+            //Mostrar imagen
+            Imagenes.inventarioImagenes(inventario, itemSelec);
+
+            //Preguntar accion
+            System.out.println("slot " + itemSelec);
+            System.out.println("=============================");
+            opción = MiEntradaSalida.leerCaracterAdmitido("Salir Z, mover entre items A y D", controlesInventario);
+
+            //Resultados de la accion
+            if (opción == 'z') {salir = true;}
+            if (opción == 'a') {
+                if (itemSelec == 0) {
+                    itemSelec = 4;
+                } else {
+                itemSelec--;}
+            }
+
+            if (opción == 'd') {
+                if (itemSelec == 4) {
+                    itemSelec = 0;
+                } else {
+                    itemSelec++;}
+                }
+
+        } while (salir == false);
+
+    }
 
 }

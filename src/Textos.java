@@ -30,6 +30,7 @@ public class Textos {
         System.out.println("-Mapa: m");
         System.out.println("-coger: f");
         System.out.println("-Inspeccionar: e");
+        System.out.println("-Abrir inventario: i");
         System.out.println("-abandonar partida: ñ");
         System.out.println();
         accionPrincipalTurno = MiEntradaSalida.leerCaracterAdmitido("elije acción", accionesPosibles);
