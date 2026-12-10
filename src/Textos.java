@@ -37,22 +37,24 @@ public class Textos {
         return accionPrincipalTurno;
     }
 
-    //================================descripciones OBJETOS========================================
-    //dESCRIPCION LLAVE
+    //====================================GANAR PARTIDA===========================================
+
+    public static void GanarPartida() {
+        //limpiar
+        for (int i = 0; i < 40; i++) {
+            System.out.println();
+        }
+        System.out.println("====================================");
+        System.out.println("         HAS GANADOOOOOOO");
+        System.out.println("====================================");
 
 
+        for (int i = 0; i < 10; i++) {
+            System.out.println();
+        }
 
-
-
-
-    //Descripcion puerta
-
-
-
-
-    //=================================Descripciones casillas========================================
-
-
+        System.out.println("Gracias por jugar");
+    }
 
 
 }
