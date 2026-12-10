@@ -20,13 +20,17 @@ public class Juego {
         boolean[][] explorado;
         String[] inventario = {"0", "0", "0", "0", "0"};
         explorado = new boolean[mapa.length][mapa.length];
+        boolean bermudoFeliz = false;
+        boolean ganar = false;
 
         //==============================================
         //==============================================
 
         do {
-
             //Bucle que se repite hasta que ganas o sales del juego
+
+            //Salir si has ganado
+            if (ganar == true) {break;}
 
             //Calcular exploración
             for (int i = 0; i < 3; i++) {
@@ -106,8 +110,14 @@ public class Juego {
                     // Mover derecha
                     if (posision[0] + 1 < mapa.length) {
                         if (mapa[posision[1] ][posision[0] + 1] != "pared") {
-                            posision[0] = posision[0] + 1;
-                            System.out.println("Te mueves a la derecha, posicion j es " + posision[0]);
+                            if (mapa[posision[1]][posision[0]] != "bermudo" || bermudoFeliz == true) {
+                                posision[0] = posision[0] + 1;
+                                System.out.println("Te mueves a la derecha, posicion j es " + posision[0]);
+                            } else {
+                                System.out.println("Bermudo no te deja pasar, si le alegras el dia con un refrijerio alcoholico");
+                                System.out.println("que causalmente puedes encontrar en este sotano alomejor si te deja");
+                                MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
+                            }
                         } else {
                             System.out.println("Movimiento bloqueado por pared");
                             MiEntradaSalida.zParaContinuar("Pulsa z para continuar");
@@ -133,7 +143,11 @@ public class Juego {
 
                 case 'e':
                     // Interactuar objeto
-                    InteractuarObjeto(mapa, accionesPosibles, posision);
+                    if (mapa[posision[1]][posision[0]] == "puerta") {
+                        ganar = InteractuarObjeto(mapa, accionesPosibles, posision, inventario, bermudoFeliz, ganar);
+                    } else {
+                        bermudoFeliz = InteractuarObjeto(mapa, accionesPosibles, posision, inventario, bermudoFeliz, ganar);
+                    }
                     break;
 
                 case 'i':
@@ -152,12 +166,12 @@ public class Juego {
 
             //Terminar bucle si ganas o abandonas
 
-        } while (abandonarPartida == false);
+        } while (abandonarPartida == false || ganar == true);
 
         if (abandonarPartida == true) {
             System.out.println("fin de la partida");
         } else {
-            System.out.println("has ganao");
+            Textos.GanarPartida();
         }
 
     }
@@ -167,55 +181,114 @@ public class Juego {
 
     //Inspeccionar CON OBJETOS
 
-    public static void InteractuarObjeto(String[][] mapa, char[] accionesPosibles, int[] posision){
+    public static boolean InteractuarObjeto(String[][] mapa, char[] accionesPosibles, int[] posision, String[] inventario, boolean bermudoFeliz, boolean ganar){
+
+        if (mapa[posision [1]] [posision [0]] == "0") {
+            System.out.println("Estas en el sotano de bermudo, deverias intentar escapar");
+            System.out.println("Aqui no ves nada interesante");
+        }
+
         if (mapa[posision [1]] [posision [0]] == "estanterias") {
             System.out.println("Estas viendo la estanteria");
-            System.out.println("En la estateria hay una cerveza");
-            int res1 = MiEntradaSalida.leerCaracterAdmitido("¿La coges?" + "(Y/N)", accionesPosibles);
+            if (inventario[0] == "cerveza" || inventario[1] == "cerveza" ||inventario[2] == "cerveza" || inventario[3] == "cerveza" || inventario[4] == "cerveza") {
+                System.out.println("ya cojiste la unica cerveza que havia, borracho");
+            } else {
+                System.out.println("En la estateria hay una cerveza");
+                int res1 = MiEntradaSalida.leerCaracterAdmitido("¿La coges?" + "(Y/N)", accionesPosibles);
 
-            if (res1 == 'y'){
-                System.out.println("Has cogido la cerveza");
-            }
-            if (res1 == 'n'){
-                System.out.println("Has dejado la cerveza en la estanteria");
+                if (res1 == 'y') {
+                    System.out.println("Has cogido la cerveza");
+                    AñadirItem(inventario, "cerveza");
+                }
+                if (res1 == 'n') {
+                    System.out.println("Has dejado la cerveza en la estanteria");
+                }
             }
 
         }
         if (mapa[posision [1]] [posision [0]] == "caja"){
             System.out.println("Estas viendo una caja");
-            System.out.println("En la caja hay una llave");
-            System.out.println("¿La coges?");
-            int res1 = MiEntradaSalida.leerCaracterAdmitido("¿La coges?" + "(Y/N)", accionesPosibles);
-            if (res1 == 'y'){
-                System.out.println("Has cogido la llave");
-            }
-            if (res1 == 'n'){
-                System.out.println("Has dejado la llave en la caja");
+            if (inventario[0] == "llave" || inventario[1] == "llave" ||inventario[2] == "llave" || inventario[3] == "llave" || inventario[4] == "llave") {
+                System.out.println("Ya cojiste la llave, la caja esta vacia");
+            } else {
+                System.out.println("En la caja hay una llave");
+                int res1 = MiEntradaSalida.leerCaracterAdmitido("¿La coges?" + "(Y/N)", accionesPosibles);
+                if (res1 == 'y'){
+                    System.out.println("Has cogido la llave");
+                    AñadirItem(inventario, "llave");
+                }
+                if (res1 == 'n'){
+                    System.out.println("Has dejado la llave en la caja");
+                }
             }
         }
 
         if (mapa[posision [1]] [posision [0]] == "bermudo"){
-            System.out.println("Estas delante de Bermudito");
-            System.out.println("Bermudito te esta pidiendo una cerveza ");
-            int res1 = MiEntradaSalida.leerCaracterAdmitido("¿Se la das?" + "(Y/N)", accionesPosibles);
-            if (res1 == 'y'){
-                System.out.println("Le has dado una cerveza a Bermudito y te ha dejado pasar");
+            if (bermudoFeliz == true) {
+                System.out.println("Estas delante de Bermudito");
+                System.out.println("el ya te deja pasar, esta disfrutando su cerveza");
+            } else {
+                System.out.println("Estas delante de Bermudito");
+                System.out.println("Bermudito te esta pidiendo una cerveza ");
+
+                if (inventario[0] == "cerveza" || inventario[1] == "cerveza" ||inventario[2] == "cerveza" || inventario[3] == "cerveza" || inventario[4] == "cerveza") {
+                    int res1 = MiEntradaSalida.leerCaracterAdmitido("¿Se la das?" + "(Y/N)", accionesPosibles);
+                    if (res1 == 'y'){
+                        System.out.println("Le has dado una cerveza a Bermudito y no parece seguir impidiendote el paso");
+                        bermudoFeliz = true;
+                        return bermudoFeliz;
+                    }
+                    if (res1 == 'n'){
+                        System.out.println("Bermudito te ha mirado mal porque quiere su cerveza");
+                    }
+                } else {
+                    System.out.println("Desafortunadamente no tienes cerveza, panchito");
+                }
             }
-            if (res1 == 'n'){
-                System.out.println("Bermudito te ha mirado mal porque quiere su cerveza y te ha echado de ahi");
-            }
+
         }
         if (mapa[posision [1]] [posision [0]] == "notas"){
-            System.out.println("Estas delante de los examenes suspensos de Bermudito");
-            int res1 = MiEntradaSalida.leerCaracterAdmitido("¿Los coges para verlos?" + "(Y/N)", accionesPosibles);
-            if (res1 == 'y'){
-                System.out.println("Has cogido los examenes");
+            if (inventario[0] == "examenes" || inventario[1] == "examenes" ||inventario[2] == "examenes" || inventario[3] == "examenes" || inventario[4] == "examenes") {
+                System.out.println("Ya tienes los examenes, no ahi nada aqui");
+            } else {
+                System.out.println("Estas delante de los examenes suspensos de Bermudito");
+                int res1 = MiEntradaSalida.leerCaracterAdmitido("¿Los coges para verlos?" + "(Y/N)", accionesPosibles);
+                if (res1 == 'y'){
+                    System.out.println("Has cogido los examenes");
+                    AñadirItem(inventario, "examenes");
+                }
+                if (res1 == 'n'){
+                    System.out.println("Has dejado los examenes");
+                }
             }
-            if (res1 == 'n'){
-                System.out.println("Has dejado los examenes");
+
+        }
+
+        if (mapa[posision [1]] [posision [0]] == "escaleras"){
+            System.out.println("estas en las escaleras, delante esta la puerta para escapar");
+        }
+
+        if (mapa[posision [1]] [posision [0]] == "puerta"){
+            System.out.println("Esta puerta nesesita una llave para abrirse");
+            if (inventario[0] == "llave" || inventario[1] == "llave" ||inventario[2] == "llave" || inventario[3] == "llave" || inventario[4] == "llave") {
+                System.out.println("Tienes la llave");
+                int res1 = MiEntradaSalida.leerCaracterAdmitido("¿Usas la llave para abrir la puerta?" + "(Y/N)", accionesPosibles);
+                if (res1 == 'y'){
+                    System.out.println("Abres la puerta y escapas");
+                    ganar = true;
+                    return ganar;
+                }
+                if (res1 == 'n'){
+                    System.out.println("Porque no escaparias? bueno ok, sigues en el sotano");
+                }
+            } else {
+                System.out.println("No tienes llave, deverias buscarla");
             }
         }
+
         MiEntradaSalida.zParaContinuar("Z para continuar");
+        return bermudoFeliz;
+
     }
 
     //===========================================
@@ -261,6 +334,20 @@ public class Juego {
 
     }
 
+    //===========================================
+    //===========================================
+    //Añadir items a inventario
 
+    public static String[] AñadirItem(String[] inventario, String item){
+
+        for (int i = 0; i < 5; i++) {
+            if (inventario[i] == "0") {
+                inventario[i] = item;
+                break;
+            }
+        }
+
+        return inventario;
+    }
 
 }
