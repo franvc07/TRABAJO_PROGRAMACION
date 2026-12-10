@@ -91,24 +91,19 @@ public class Imagenes {
             System.out.println("             .XXX:                                                                                  ");
 
         }
+
+
+    if (inventario[itemSelecionado] == "cerveza") {
+
+
+
+
+
+
+
+
+
     }
 
-    //================================Casillas========================================
-    //Arbol
-
-
-
-
-
-
-    //casa
-
-
-
-
-    //=================================Descripciones casillas========================================
-
-
-
-
+    }
 }
